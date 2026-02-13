@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registration Form</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0a0e27 0%, #16213e 25%, #1a1a2e 50%, #16213e 75%, #0f3460 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: rgba(20, 33, 61, 0.95);
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5), 0 0 30px rgba(100, 150, 255, 0.2);
+            border: 1px solid rgba(100, 150, 255, 0.3);
+            width: 100%;
+            max-width: 500px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #6ba3ff;
+            margin-bottom: 30px;
+            font-size: 28px;
+            text-shadow: 0 0 10px rgba(107, 163, 255, 0.5);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #a0c4ff;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid rgba(107, 163, 255, 0.3);
+            border-radius: 5px;
+            font-size: 14px;
+            transition: border-color 0.3s;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: rgba(30, 50, 90, 0.6);
+            color: #e0e0ff;
+        }
+
+        input::placeholder {
+            color: rgba(160, 196, 255, 0.5);
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #6ba3ff;
+            box-shadow: 0 0 10px rgba(107, 163, 255, 0.4);
+            background-color: rgba(30, 50, 90, 0.9);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid rgba(107, 163, 255, 0.3);
+            border-radius: 5px;
+            font-size: 14px;
+            transition: border-color 0.3s;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: rgba(30, 50, 90, 0.6);
+            cursor: pointer;
+            color: #e0e0ff;
+        }
+
+        select option {
+            background-color: #1a1a2e;
+            color: #e0e0ff;
+        }
+
+        select:focus {
+            outline: none;
+            border-color: #6ba3ff;
+            box-shadow: 0 0 10px rgba(107, 163, 255, 0.4);
+            background-color: rgba(30, 50, 90, 0.9);
+        }
+
+        .checkbox-group {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+        }
+
+        .checkbox-item input[type="checkbox"] {
+            width: auto;
+            margin-right: 10px;
+            cursor: pointer;
+            accent-color: #6ba3ff;
+        }
+
+        .checkbox-item label {
+            margin: 0;
+            display: inline;
+            font-weight: 400;
+            cursor: pointer;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(135deg, #6ba3ff 0%, #8b5cf6 100%);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            margin-top: 20px;
+            box-shadow: 0 0 20px rgba(107, 163, 255, 0.3);
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 25px rgba(107, 163, 255, 0.5), 0 0 30px rgba(139, 92, 246, 0.3);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        .error {
+            color: #e74c3c;
+            font-size: 12px;
+            margin-top: 5px;
+            display: none;
+        }
+
+        .success-message {
+            background-color: rgba(76, 175, 80, 0.2);
+            color: #81c784;
+            padding: 12px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            display: none;
+            text-align: center;
+            border: 1px solid #81c784;
+        }
+
+        .form-data {
+            margin-top: 30px;
+            padding-top: 30px;
+            border-top: 1px solid rgba(107, 163, 255, 0.3);
+        }
+
+        .form-data h3 {
+            color: #6ba3ff;
+            margin-bottom: 15px;
+            font-size: 16px;
+        }
+
+        .form-data p {
+            color: #a0c4ff;
+            font-size: 14px;
+            margin-bottom: 8px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .form-data strong {
+            color: #e0e0ff;
+        }
+
+        .registrations-list {
+            margin-top: 40px;
+            display: none;
+        }
+
+        .registrations-list h2 {
+            color: #6ba3ff;
+            margin-bottom: 20px;
+            text-shadow: 0 0 10px rgba(107, 163, 255, 0.5);
+        }
+
+        .registrations-table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: rgba(30, 50, 90, 0.4);
+            border: 1px solid rgba(107, 163, 255, 0.3);
+        }
+
+        .registrations-table th {
+            background-color: rgba(107, 163, 255, 0.2);
+            color: #6ba3ff;
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid rgba(107, 163, 255, 0.3);
+            font-weight: 600;
+        }
+
+        .registrations-table td {
+            color: #a0c4ff;
+            padding: 10px 12px;
+            border-bottom: 1px solid rgba(107, 163, 255, 0.2);
+        }
+
+        .registrations-table tr:hover {
+            background-color: rgba(107, 163, 255, 0.1);
+        }
+
+        .delete-btn {
+            background: linear-gradient(135deg, #ff6b6b 0%, #d63031 100%);
+            color: white;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 12px;
+            transition: transform 0.2s;
+        }
+
+        .delete-btn:hover {
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Registration Form</h1>
+        <div class="success-message" id="successMessage">
+            ✓ Registration saved successfully!
+        </div>
+        
+        <form id="registrationForm">
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="firstName">First Name <span style="color: #e74c3c;">*</span></label>
+                    <input 
+                        type="text" 
+                        id="firstName" 
+                        name="firstName" 
+                        placeholder="Enter your first name"
+                        required
+                    >
+                    <div class="error" id="firstNameError">First name is required</div>
+                </div>
+
+                <div class="form-group">
+                    <label for="lastName">Last Name <span style="color: #e74c3c;">*</span></label>
+                    <input 
+                        type="text" 
+                        id="lastName" 
+                        name="lastName" 
+                        placeholder="Enter your last name"
+                        required
+                    >
+                    <div class="error" id="lastNameError">Last name is required</div>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="middleName">Middle Name</label>
+                <input 
+                    type="text" 
+                    id="middleName" 
+                    name="middleName" 
+                    placeholder="Enter your middle name (optional)"
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="gender">Gender <span style="color: #e74c3c;">*</span></label>
+                <select id="gender" name="gender" required>
+                    <option value="">-- Select Gender --</option>
+                    <option value="Male">Male</option>
+                    <option value="Female">Female</option>
+                </select>
+                <div class="error" id="genderError">Gender is required</div>
+            </div>
+
+            <div class="form-group">
+                <label for="address">Address <span style="color: #e74c3c;">*</span></label>
+                <input 
+                    type="text" 
+                    id="address" 
+                    name="address" 
+                    placeholder="Enter your address"
+                    required
+                >
+                <div class="error" id="addressError">Address is required</div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="dob">Date of Birth <span style="color: #e74c3c;">*</span></label>
+                    <input 
+                        type="date" 
+                        id="dob" 
+                        name="dob"
+                        required
+                    >
+                    <div class="error" id="dobError">Date of birth is required</div>
+                </div>
+
+                <div class="form-group">
+                    <label for="age">Age <span style="color: #e74c3c;">*</span></label>
+                    <input 
+                        type="number" 
+                        id="age" 
+                        name="age" 
+                        placeholder="Age"
+                        min="0"
+                        max="150"
+                        readonly
+                        required
+                    >
+                    <div class="error" id="ageError">Please select a valid date of birth</div>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="yearLevel">Year Level <span style="color: #e74c3c;">*</span></label>
+                    <select id="yearLevel" name="yearLevel" required>
+                        <option value="">-- Select Year Level --</option>
+                        <option value="1st Year">1st Year</option>
+                        <option value="2nd Year">2nd Year</option>
+                        <option value="3rd Year">3rd Year</option>
+                        <option value="4th Year">4th Year</option>
+                        <option value="5th Year">5th Year</option>
+                    </select>
+                    <div class="error" id="yearLevelError">Year level is required</div>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="program">Program <span style="color: #e74c3c;">*</span></label>
+                <select id="program" name="program" required>
+                    <option value="">-- Select Program --</option>
+                    <option value="BSCPE">BSCPE (Computer Engineering)</option>
+                    <option value="CE">CE (Civil Engineering)</option>
+                </select>
+                <div class="error" id="programError">Program is required</div>
+            </div>
+
+            <div class="form-group">
+                <label for="status">Status <span style="color: #e74c3c;">*</span></label>
+                <select id="status" name="status" required>
+                    <option value="">-- Select Status --</option>
+                    <option value="Active">Active</option>
+                    <option value="Inactive">Inactive</option>
+                    <option value="Graduated">Graduated</option>
+                    <option value="Dropped">Dropped</option>
+                </select>
+                <div class="error" id="statusError">Status is required</div>
+            </div>
+
+            <button type="submit">Save Registration</button>
+            <button type="button" id="clearBtn" style="background: linear-gradient(135deg, #ff6b6b 0%, #d63031 100%); margin-top: 10px;">Clear Data</button>
+        </form>
+
+        <div class="registrations-list" id="registrationsList">
+            <h2>📋 Registered People</h2>
+            <table class="registrations-table">
+                <thead>
+                    <tr>
+                        <th>First Name</th>
+                        <th>Last Name</th>
+                        <th>Gender</th>
+                        <th>Program</th>
+                        <th>Year Level</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="registrationsTableBody">
+                </tbody>
+            </table>
+        </div>
+
+    <script>
+        const form = document.getElementById('registrationForm');
+        const dobInput = document.getElementById('dob');
+        const ageInput = document.getElementById('age');
+        const successMessage = document.getElementById('successMessage');
+        const clearBtn = document.getElementById('clearBtn');
+        const registrationsList = document.getElementById('registrationsList');
+        const registrationsTableBody = document.getElementById('registrationsTableBody');
+
+        // Calculate age automatically when date of birth is selected
+        dobInput.addEventListener('change', function() {
+            calculateAge();
+        });
+
+        // Handle clear/delete button
+        clearBtn.addEventListener('click', function() {
+            if (confirm('Are you sure you want to delete ALL saved registrations?')) {
+                // Clear localStorage
+                localStorage.removeItem('allRegistrations');
+                
+                // Clear form
+                form.reset();
+                ageInput.value = '';
+                
+                // Hide registrations list
+                registrationsList.style.display = 'none';
+                
+                // Show success message
+                successMessage.textContent = '✓ All registrations cleared successfully!';
+                successMessage.style.display = 'block';
+                setTimeout(() => {
+                    successMessage.style.display = 'none';
+                    successMessage.textContent = '✓ Registration saved successfully!';
+                }, 3000);
+            }
+        });
+
+        function calculateAge() {
+            const dobValue = dobInput.value;
+            
+            if (!dobValue) {
+                ageInput.value = '';
+                return;
+            }
+
+            const birthDate = new Date(dobValue);
+            const today = new Date();
+            let age = today.getFullYear() - birthDate.getFullYear();
+            const monthDiff = today.getMonth() - birthDate.getMonth();
+
+            if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < birthDate.getDate())) {
+                age--;
+            }
+
+            if (age < 0 || age > 150) {
+                ageInput.value = '';
+                document.getElementById('ageError').style.display = 'block';
+            } else {
+                ageInput.value = age;
+                document.getElementById('ageError').style.display = 'none';
+            }
+        }
+
+        // Handle form submission
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            // Clear previous error messages
+            document.getElementById('firstNameError').style.display = 'none';
+            document.getElementById('lastNameError').style.display = 'none';
+            document.getElementById('genderError').style.display = 'none';
+            document.getElementById('addressError').style.display = 'none';
+            document.getElementById('dobError').style.display = 'none';
+            document.getElementById('yearLevelError').style.display = 'none';
+            document.getElementById('programError').style.display = 'none';
+            document.getElementById('statusError').style.display = 'none';
+
+            // Validate form
+            const firstName = document.getElementById('firstName').value.trim();
+            const lastName = document.getElementById('lastName').value.trim();
+            const middleName = document.getElementById('middleName').value.trim();
+            const gender = document.getElementById('gender').value;
+            const address = document.getElementById('address').value.trim();
+            const dob = document.getElementById('dob').value;
+            const age = document.getElementById('age').value;
+            const yearLevel = document.getElementById('yearLevel').value;
+            const program = document.getElementById('program').value;
+            const status = document.getElementById('status').value;
+
+            let isValid = true;
+
+            if (!firstName) {
+                document.getElementById('firstNameError').style.display = 'block';
+                isValid = false;
+            }
+
+            if (!lastName) {
+                document.getElementById('lastNameError').style.display = 'block';
+                isValid = false;
+            }
+
+            if (!gender) {
+                document.getElementById('genderError').style.display = 'block';
+                isValid = false;
+            }
+
+            if (!address) {
+                document.getElementById('addressError').style.display = 'block';
+                isValid = false;
+            }
+
+            if (!dob) {
+                document.getElementById('dobError').style.display = 'block';
+                isValid = false;
+            }
+
+            if (!yearLevel) {
+                document.getElementById('yearLevelError').style.display = 'block';
+                isValid = false;
+            }
+
+            if (!program) {
+                document.getElementById('programError').style.display = 'block';
+                isValid = false;
+            }
+
+            if (!status) {
+                document.getElementById('statusError').style.display = 'block';
+                isValid = false;
+            }
+
+            if (!isValid) {
+                return;
+            }
+
+            // Save data to localStorage
+            const registrationData = {
+                firstName: firstName,
+                lastName: lastName,
+                middleName: middleName,
+                gender: gender,
+                address: address,
+                dob: dob,
+                age: age,
+                yearLevel: yearLevel,
+                program: program,
+                status: status,
+                timestamp: new Date().toLocaleString(),
+                id: Date.now()
+            };
+
+            // Get existing registrations or create new array
+            let allRegistrations = JSON.parse(localStorage.getItem('allRegistrations')) || [];
+            
+            // Add new registration
+            allRegistrations.push(registrationData);
+            
+            // Save to localStorage
+            localStorage.setItem('allRegistrations', JSON.stringify(allRegistrations));
+
+            // Display success message
+            successMessage.style.display = 'block';
+            setTimeout(() => {
+                successMessage.style.display = 'none';
+            }, 3000);
+
+            // Display all saved data
+            displayAllRegistrations();
+
+            // Reset form
+            form.reset();
+            ageInput.value = '';
+        });
+
+        function displayAllRegistrations() {
+            const allRegistrations = JSON.parse(localStorage.getItem('allRegistrations')) || [];
+            registrationsTableBody.innerHTML = '';
+
+            if (allRegistrations.length === 0) {
+                registrationsList.style.display = 'none';
+                return;
+            }
+
+            registrationsList.style.display = 'block';
+            allRegistrations.forEach((reg, index) => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${reg.firstName}</td>
+                    <td>${reg.lastName}</td>
+                    <td>${reg.gender}</td>
+                    <td>${reg.program}</td>
+                    <td>${reg.yearLevel}</td>
+                    <td>${reg.status}</td>
+                    <td><button class="delete-btn" onclick="deleteRegistration(${reg.id})">Delete</button></td>
+                `;
+                registrationsTableBody.appendChild(row);
+            });
+        }
+
+        function deleteRegistration(id) {
+            if (confirm('Are you sure you want to delete this registration?')) {
+                let allRegistrations = JSON.parse(localStorage.getItem('allRegistrations')) || [];
+                allRegistrations = allRegistrations.filter(reg => reg.id !== id);
+                localStorage.setItem('allRegistrations', JSON.stringify(allRegistrations));
+                
+                // Show success message
+                successMessage.textContent = '✓ Registration deleted successfully!';
+                successMessage.style.display = 'block';
+                setTimeout(() => {
+                    successMessage.style.display = 'none';
+                    successMessage.textContent = '✓ Registration saved successfully!';
+                }, 3000);
+                
+                displayAllRegistrations();
+            }
+        }
+
+        // Load saved data on page load
+        window.addEventListener('load', function() {
+            displayAllRegistrations();
+        });
+    </script>
+</body>
+</html>
